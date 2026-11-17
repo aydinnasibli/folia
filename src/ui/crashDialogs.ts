@@ -7,7 +7,7 @@ import { shareTextFile } from '@/lib/shareText';
 
 const when = (ms: number) => new Date(ms).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
-const share = () => void shareTextFile('nec-reader-crash-log.txt', crashReport(), 'text/plain');
+const share = () => void shareTextFile('folia-crash-log.txt', crashReport(), 'text/plain');
 
 /** After a restart: say once that the app was closed by an error. */
 export function noteLastCrash() {

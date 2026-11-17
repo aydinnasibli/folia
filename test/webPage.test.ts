@@ -219,7 +219,7 @@ describe('chunks laid out on from the one before (Chunk.joins)', () => {
 
 describe('the look as CSS', () => {
   const frame = webFrame(phone, upright, 20, 'page');
-  const font = { css: '@font-face{x}', family: "'nec-lora', serif", medium: true };
+  const font = { css: '@font-face{x}', family: "'folia-lora', serif", medium: true };
   const css = bookCss(settings, THEMES.sepia, frame, font, 'page');
 
   it('uses the same values as the native text', () => {

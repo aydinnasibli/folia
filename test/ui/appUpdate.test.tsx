@@ -112,8 +112,8 @@ const { File: MockFile } = require('expo-file-system') as { File: { downloadFile
 const { startActivityAsync } = require('expo-intent-launcher') as { startActivityAsync: jest.Mock };
 const APK = Uint8Array.from({ length: 4096 }, (_, i) => (i * 13) & 255);
 const sha = (b: Uint8Array) => require('crypto').createHash('sha256').update(b).digest('hex') as string;
-const update = { build: 11, url: 'https://github.com/x/releases/download/build-11/nec-reader.apk', size: APK.length, notes: '', sha256: sha(APK) };
-const apkPath = 'cache/nec-reader-11.apk';
+const update = { build: 11, url: 'https://github.com/x/releases/download/build-11/folia.apk', size: APK.length, notes: '', sha256: sha(APK) };
+const apkPath = 'cache/folia-11.apk';
 
 describe('downloading the update', () => {
   beforeEach(() => {
@@ -127,7 +127,7 @@ describe('downloading the update', () => {
     fetchMock.mockResolvedValueOnce({
       ok: true,
       status: 200,
-      json: () => Promise.resolve({ tag_name: 'build-12', assets: [{ name: 'nec-reader.apk', browser_download_url: 'https://x/a.apk', size: 9, digest: `sha256:${'AB'.repeat(32)}` }] }),
+      json: () => Promise.resolve({ tag_name: 'build-12', assets: [{ name: 'folia.apk', browser_download_url: 'https://x/a.apk', size: 9, digest: `sha256:${'AB'.repeat(32)}` }] }),
     });
     await checkForUpdate(true);
     expect(await state()).toMatchObject({ kind: 'available', update: { build: 12, sha256: 'ab'.repeat(32) } });

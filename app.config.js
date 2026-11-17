@@ -9,5 +9,5 @@ module.exports = ({ config }) => ({
   android: { ...config.android, versionCode: Math.max(1, BUILD) },
   ios: { ...config.ios, buildNumber: String(Math.max(1, BUILD)) },
   plugins: [...(config.plugins ?? []), './plugins/withReleaseSigning'],
-  extra: { ...config.extra, buildNumber: BUILD, updateRepo: 'aydinnasibli/e-reader' },
+  extra: { ...config.extra, buildNumber: BUILD, updateRepo: 'aydinnasibli/folia' },
 });

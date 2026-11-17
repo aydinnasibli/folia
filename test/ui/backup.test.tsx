@@ -99,10 +99,10 @@ it('files that are not backups, or damaged ones, are refused or cleaned field by
   const { parseBackup } = require('@/lib/backup') as typeof import('@/lib/backup');
   expect(parseBackup('not json')).toBeNull();
   expect(parseBackup('{"kind":"something-else","version":1}')).toBeNull();
-  expect(parseBackup('{"kind":"nec-reader-backup","version":2}')).toBeNull();
+  expect(parseBackup('{"kind":"folia-backup","version":2}')).toBeNull();
   const b = parseBackup(
     JSON.stringify({
-      kind: 'nec-reader-backup',
+      kind: 'folia-backup',
       version: 1,
       settings: { fontSize: 'huge' },
       days: { '2026-10-24': 60000, '../x': 5 },
@@ -226,7 +226,7 @@ describe('a backup from a book converted by another version of the converter', (
     jest.resetModules();
     const { annotations } = old.oldBook();
     const backup = {
-      kind: 'nec-reader-backup',
+      kind: 'folia-backup',
       version: 1,
       createdAt: 1,
       build: 27,
@@ -252,7 +252,7 @@ describe('a backup from a book converted by another version of the converter', (
 
 it('a picked file far bigger than any backup isn’t read at all', async () => {
   memfs.resetDisk();
-  memfs.putFile('mem://cache/picked/movie.mp4', strToU8('{"kind":"nec-reader-backup"}'));
+  memfs.putFile('mem://cache/picked/movie.mp4', strToU8('{"kind":"folia-backup"}'));
   const { readBackupFile, BackupTooBig, MAX_BACKUP_BYTES } = require('@/lib/backup') as typeof import('@/lib/backup');
   const text = jest.spyOn((require('expo-file-system') as typeof import('./memfs')).File.prototype, 'text');
   await expect(readBackupFile('mem://cache/picked/movie.mp4', MAX_BACKUP_BYTES + 1)).rejects.toBeInstanceOf(BackupTooBig);
@@ -269,7 +269,7 @@ it('the backup’s reading place comes back even if the book is opened (and clos
   // A backup made before this update (converter version 1): the place is paragraph 30.
   const parsed = a.backup.parseBackup(
     JSON.stringify({
-      kind: 'nec-reader-backup',
+      kind: 'folia-backup',
       version: 1,
       createdAt: 1000,
       build: 30,
@@ -317,7 +317,7 @@ it('restoring onto a full phone: says what couldn’t be kept instead of stoppin
   const s = old.para(30).indexOf('island');
   const parsed = a.backup.parseBackup(
     JSON.stringify({
-      kind: 'nec-reader-backup',
+      kind: 'folia-backup',
       version: 1,
       createdAt: 1,
       build: 30,
@@ -369,7 +369,7 @@ it('a backup can’t bring in a sort or a colour every object has ("constructor"
   const a = app();
   const b = a.backup.parseBackup(
     JSON.stringify({
-      kind: 'nec-reader-backup',
+      kind: 'folia-backup',
       version: 1,
       sort: 'constructor',
       view: 'list',

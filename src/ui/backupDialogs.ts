@@ -17,7 +17,7 @@ export async function backUp() {
     const made = await createBackupReport();
     skipped = made.skipped;
     // Only as a file: sent as message text, it couldn't be picked to be restored.
-    await shareTextFile(`nec-reader-backup-${dayKey()}.json`, JSON.stringify(made.backup), 'application/json', { textFallback: false });
+    await shareTextFile(`folia-backup-${dayKey()}.json`, JSON.stringify(made.backup), 'application/json', { textFallback: false });
   } catch {
     Alert.alert('Couldn’t make the backup', 'Try again in a moment. If the phone is nearly full, free some space first.');
     return;

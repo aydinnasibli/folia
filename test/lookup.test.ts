@@ -121,7 +121,7 @@ function network({ tdk = true, wikimedia = true } = {}) {
       if (u.hostname === 'en.wiktionary.org') {
         if (!wikimedia) throw new TypeError('Network request failed');
         // Wikimedia turns away requests without a proper User-Agent (Android's default is okhttp's).
-        if (!/NecReader/.test(init?.headers?.['User-Agent'] ?? '')) return json(403, { title: 'Please set a user-agent' });
+        if (!/Folia\//.test(init?.headers?.['User-Agent'] ?? '')) return json(403, { title: 'Please set a user-agent' });
         return WIKT[q] ? json(200, WIKT[q]) : json(404, { type: 'not_found' });
       }
       if (u.hostname === 'sozluk.gov.tr') {

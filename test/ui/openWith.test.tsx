@@ -334,6 +334,6 @@ it('on iPhone, a book opened from another app arrives as a copy in Documents/Inb
 it('app links pass through on both phones', () => {
   for (const os of ['ios', 'android']) {
     Object.defineProperty(Platform, 'OS', { value: os, configurable: true });
-    expect(redirectSystemPath({ path: 'necreader://notes', initial: false })).toBe('necreader://notes');
+    expect(redirectSystemPath({ path: 'folia://notes', initial: false })).toBe('folia://notes');
   }
 });

@@ -19,7 +19,7 @@ import { type SavedAnchor, type SavedBook, addPending, applySaved } from './rest
 import { getSettings, sanitizeSettings, setSettings } from './settings';
 import { type BookStats, getStats, mergeDays } from './stats';
 
-export const BACKUP_KIND = 'nec-reader-backup';
+export const BACKUP_KIND = 'folia-backup';
 
 export interface Backup {
   kind: typeof BACKUP_KIND;

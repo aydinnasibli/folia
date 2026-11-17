@@ -1,4 +1,4 @@
-# Nec Reader
+# Folia
 
 An e-reader for iPhone and Android that opens very large EPUB, FB2, MOBI/AZW3
 and TXT files without freezing. Built with Expo (React Native) and TypeScript.
@@ -42,7 +42,7 @@ an error.
 ## Android app (APK) and updates
 
 Every push to `main` builds a signed APK on GitHub Actions and publishes it as
-a release (`build-<n>`, asset `nec-reader.apk`). Install it once from the
+a release (`build-<n>`, asset `folia.apk`). Install it once from the
 latest release; after that the app shows **Update** whenever a newer build is
 published, downloads it and opens Android's installer.
 
@@ -54,11 +54,14 @@ The update number (Android `versionCode`) is the workflow's run number. If the
 workflow is ever recreated or the repository moved, numbering restarts and
 Android refuses the "older" version, so keep the workflow file in place.
 
-The app's id is `com.aydinnasibli.nec` (app.json, both phones). Builds up to
-build-27 were `com.nec.ebookreader`, so the first build after the rename
-installs as a separate, empty app (the old one's **Update** still downloads it
-and opens the installer): add the books to the new one, then uninstall the old
-one. Changing the id again would do the same.
+The app's id is `com.aydinnasibli.folia` (app.json, both phones), and every
+APK is signed with `signing/release.keystore` (alias and password in
+`plugins/withReleaseSigning.js`). Android only installs an update with the
+same id and the same key: changing either makes the next build a separate,
+empty app.
+
+Expo Go keeps the app's books and settings under a name made from the Expo
+`slug` in app.json, so changing the slug shows an empty library in Expo Go.
 
 ## iPhone app (a real build)
 
@@ -98,7 +101,7 @@ while. It builds the release version, with the JavaScript inside: the phone
 doesn't need the computer afterwards.
 
 - If it stops because nothing can sign the app: run `xed ios`, select the
-  **NecReader** target → **Signing & Capabilities**, tick *Automatically
+  **Folia** target → **Signing & Capabilities**, tick *Automatically
   manage signing*, choose your Personal Team, press ▶ once with the iPhone
   selected, then run `npm run ios:device` again.
 - If Xcode says the bundle identifier isn't available, change

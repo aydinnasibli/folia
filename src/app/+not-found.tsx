@@ -1,4 +1,4 @@
-// A link into the app that names no screen (an old or mistyped necreader://
+// A link into the app that names no screen (an old or mistyped folia://
 // link): the app's own page with a way to the library, instead of the
 // router's "Unmatched Route" page in its default colours.
 

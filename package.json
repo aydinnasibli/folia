@@ -1,5 +1,5 @@
 {
-  "name": "nec-ebook-reader",
+  "name": "folia",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {

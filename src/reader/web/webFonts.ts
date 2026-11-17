@@ -57,7 +57,7 @@ async function makeWebFont(id: string): Promise<WebFont> {
   if (!def.files) return { css: '', family: def.serif ? SYSTEM_SERIF : SYSTEM_SANS, medium: true };
   const dir = new Directory(Paths.document, 'webfonts');
   if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
-  const family = `nec-${id}`;
+  const family = `folia-${id}`;
   const faces: { weight: number; css: string }[] = [];
   const names = new Set<string>();
   let medium = false;

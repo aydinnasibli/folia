@@ -86,7 +86,7 @@ const TIMEOUT_MS = 12000;
  * app's requests otherwise go out as "okhttp/…"; the Api-User-Agent header
  * alone isn't taken instead.
  */
-export const USER_AGENT = 'NecReader/1.0 (https://github.com/aydinnasibli/e-reader; personal e-book reader)';
+export const USER_AGENT = 'Folia/1.0 (https://github.com/aydinnasibli/folia; personal e-book reader)';
 const IDENTIFIED = { 'User-Agent': USER_AGENT, 'Api-User-Agent': USER_AGENT };
 
 /** Thrown when there is no connection (`offline`) or the service didn't answer properly. */

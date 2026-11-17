@@ -10,7 +10,7 @@ import { freeSpace, isNoSpace } from './space';
 import { createStore } from './store';
 
 export const CURRENT_BUILD: number = Number(Constants.expoConfig?.extra?.buildNumber ?? 0);
-const REPO: string = Constants.expoConfig?.extra?.updateRepo ?? 'aydinnasibli/e-reader';
+const REPO: string = Constants.expoConfig?.extra?.updateRepo ?? 'aydinnasibli/folia';
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 /** After a failed automatic check (no connection, say), the next one comes this much sooner. */
 const RETRY_AFTER_MS = 15 * 60 * 1000;
@@ -146,14 +146,14 @@ export async function checkForUpdate(manual = false): Promise<'available' | 'non
   }
 }
 
-const apkName = (build: number) => `nec-reader-${build}.apk`;
+const apkName = (build: number) => `folia-${build}.apk`;
 
 /** Delete downloaded installers of this build or older (they've been installed). */
 export function cleanOldDownloads() {
   if (!canSelfUpdate()) return;
   try {
     for (const f of new Directory(Paths.cache).list()) {
-      const n = f instanceof File ? /^nec-reader-(\d+)\.apk$/.exec(f.name) : null;
+      const n = f instanceof File ? /^folia-(\d+)\.apk$/.exec(f.name) : null;
       if (n && Number(n[1]) <= CURRENT_BUILD) f.delete();
     }
   } catch {

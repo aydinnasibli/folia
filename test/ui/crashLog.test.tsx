@@ -49,7 +49,7 @@ it('the View menu lists the crash log once something is recorded; it can be shar
   expect(lastAlert()[0]).toBe('Crash log');
   expect(lastAlert()[1]).toContain('TypeError: Cannot read property blocks of undefined');
   button('Share').onPress!();
-  expect(mockShare).toHaveBeenCalledWith('nec-reader-crash-log.txt', expect.stringContaining('error page shown'), 'text/plain');
+  expect(mockShare).toHaveBeenCalledWith('folia-crash-log.txt', expect.stringContaining('error page shown'), 'text/plain');
 
   await act(async () => button('Clear').onPress!());
   expect((await viewMenu()).some((a) => a.label.startsWith('Crash log'))).toBe(false);

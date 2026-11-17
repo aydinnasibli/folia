@@ -513,10 +513,10 @@ async function pagedTest(screen, label) {
 
 // A bundled font, as the app names it in @font-face rules (src/reader/web/webFonts.ts).
 const LITERATA = join(ROOT, 'node_modules/@expo-google-fonts/literata');
-const face = (file, weight, style) => `@font-face{font-family:'nec-literata';src:url('file://${LITERATA}/${file}');font-weight:${weight};font-style:${style};}`;
+const face = (file, weight, style) => `@font-face{font-family:'folia-literata';src:url('file://${LITERATA}/${file}');font-weight:${weight};font-style:${style};}`;
 const WEB_FONT = {
   css: face('400Regular/Literata_400Regular.ttf', 400, 'normal') + face('400Regular_Italic/Literata_400Regular_Italic.ttf', 400, 'italic') + face('700Bold/Literata_700Bold.ttf', 700, 'normal') + face('700Bold_Italic/Literata_700Bold_Italic.ttf', 700, 'italic'),
-  family: "'nec-literata', serif",
+  family: "'folia-literata', serif",
   medium: false,
 };
 
@@ -1054,7 +1054,7 @@ async function languageTest(screen) {
   const f = frameOf('page', settings, screen);
   console.log(`\nthe book's language (${f.width}×${f.height})`);
   const { browser, page, send, take } = await open({ width: f.width, height: f.height });
-  const font = { css: `@font-face{font-family:'nec-ptserif';src:url('file://${PT_SERIF}');font-weight:400;font-style:normal;}`, family: "'nec-ptserif', serif", medium: false };
+  const font = { css: `@font-face{font-family:'folia-ptserif';src:url('file://${PT_SERIF}');font-weight:400;font-style:normal;}`, family: "'folia-ptserif', serif", medium: false };
   const blocks = [{ k: 'p', r: ['fi fi fi'] }];
   const shot = async (lang) => {
     await send(setupMsg('page', settings, screen, { at: { b: 0, i: 0 } }, `t${lang}`, font, { lang }));
@@ -1082,7 +1082,7 @@ async function fontLoadTest(screen) {
   console.log(`\npage mode, a web font and settings changes (${f.width}×${f.height})`);
   const variants = [['400Regular/Literata_400Regular.ttf', 400, 'normal'], ['400Regular_Italic/Literata_400Regular_Italic.ttf', 400, 'italic'], ['700Bold/Literata_700Bold.ttf', 700, 'normal'], ['700Bold_Italic/Literata_700Bold_Italic.ttf', 700, 'italic'], ['500Medium/Literata_500Medium.ttf', 500, 'normal'], ['500Medium_Italic/Literata_500Medium_Italic.ttf', 500, 'italic']];
   const faces = variants.map(([file, weight, style]) => ({ weight, css: face(file, weight, style) }));
-  const font = { css: faces.map((x) => x.css).join(''), faces, family: "'nec-literata', serif", medium: true };
+  const font = { css: faces.map((x) => x.css).join(''), faces, family: "'folia-literata', serif", medium: true };
   const { browser, page, send, take } = await open({ width: f.width, height: f.height });
   const loads = [];
   page.on('request', (r) => r.url().endsWith('.ttf') && loads.push(r.url().split('/').pop()));
@@ -1755,8 +1755,8 @@ async function fontRaceTest(screen) {
   const f = frameOf('page', settings, screen);
   console.log(`\npage mode, a page turned while a new font loads (${f.width}×${f.height})`);
   const dirs = { r: '400Regular/Literata_400Regular.ttf', i: '400Regular_Italic/Literata_400Regular_Italic.ttf', b: '700Bold/Literata_700Bold.ttf', bi: '700Bold_Italic/Literata_700Bold_Italic.ttf' };
-  const slow = (k, w, st) => `@font-face{font-family:'nec-slow';src:url('http://slow.test/${k}.ttf');font-weight:${w};font-style:${st};}`;
-  const SLOW = { css: slow('r', 400, 'normal') + slow('i', 400, 'italic') + slow('b', 700, 'normal') + slow('bi', 700, 'italic'), family: "'nec-slow', serif", medium: false };
+  const slow = (k, w, st) => `@font-face{font-family:'folia-slow';src:url('http://slow.test/${k}.ttf');font-weight:${w};font-style:${st};}`;
+  const SLOW = { css: slow('r', 400, 'normal') + slow('i', 400, 'italic') + slow('b', 700, 'normal') + slow('bi', 700, 'italic'), family: "'folia-slow', serif", medium: false };
   for (const turn of ['slide', 'fade']) {
     const { browser, page, send, take } = await open({ width: f.width, height: f.height });
     let tapped = null;
