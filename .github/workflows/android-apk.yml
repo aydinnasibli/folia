@@ -1,6 +1,9 @@
 # Builds a signed Android APK on every push to main and publishes it as a
 # GitHub release. The app checks the latest release and offers to update.
-# No Expo account or secrets needed: GitHub provides the release token.
+# No secrets needed: GitHub provides the release token.
+#
+# Keep this file's name: the update number (versionCode) is this workflow's
+# run number, and a recreated workflow would start counting from 1 again.
 name: Android APK
 
 on:
@@ -20,17 +23,11 @@ env:
 
 jobs:
   build:
-    # Only main is published; the app offers whatever is "latest".
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
 
       - uses: actions/setup-java@v5
         with:
@@ -39,73 +36,16 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install the Android platform the app compiles against
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
 
-      # Takes about 3 minutes: one that hangs fails here instead of holding up
-      # the update for the job's whole hour.
-      - name: Check
-        timeout-minutes: 15
-        run: |
-          npx tsc --noEmit
-          npx expo lint
-          npm test
-          # The iPhone's JavaScript bundle, so an error only iOS hits is caught
-          # here too (main is the only branch, so ci.yml doesn't run).
-          npx expo export --platform ios --output-dir "$RUNNER_TEMP/dist-ios"
-
-      - name: Generate the native Android project
-        run: |
-          npx expo prebuild --platform android --no-install --clean
-          # More memory for Gradle. Edit the existing line: the generated file
-          # has no trailing newline, so appending would corrupt its last entry.
-          sed -i 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g/' android/gradle.properties
-          grep -q '^org.gradle.jvmargs=-Xmx4g' android/gradle.properties
-
-      # Gradle would download the NDK itself, with no retry if the download is
-      # damaged. Install it up front instead (the version React Native needs).
-      - name: Install Android NDK
-        env:
-          NDK_VERSION: 27.1.12297006
-        run: |
-          [ -f "$ANDROID_HOME/ndk/$NDK_VERSION/source.properties" ] && exit 0
-          for i in 1 2 3; do
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null && exit 0
-            echo "NDK download failed (attempt $i), retrying"
-            sleep 15
-          done
-          exit 1
+      - name: Test the core
+        working-directory: android
+        run: ./gradlew :core:test --no-daemon
 
       - name: Build release APK
         working-directory: android
-        run: |
-          set -o pipefail
-          # Gradle hides the output of node commands it runs while configuring;
-          # put a wrapper first on PATH that records any node command that fails.
-          WRAP="$RUNNER_TEMP/nodewrap"
-          mkdir -p "$WRAP"
-          cat > "$WRAP/node" <<EOF
-          #!/usr/bin/env bash
-          err=\$(mktemp)
-          "$(command -v node)" "\$@" 2>"\$err"
-          rc=\$?
-          cat "\$err" >&2
-          if [ \$rc -ne 0 ]; then
-            { echo "--- node exited \$rc in \$PWD:"; printf ' %q' "\$@"; echo; cat "\$err"; } >> "$RUNNER_TEMP/node-failures.log"
-          fi
-          rm -f "\$err"
-          exit \$rc
-          EOF
-          chmod +x "$WRAP/node"
-          export PATH="$WRAP:$PATH"
-          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a 2>&1 | tee ../gradle.log || {
-            # Gradle interleaves output from parallel tasks; repeat the errors at the end of the log.
-            echo "===== build errors ====="
-            grep -n -E -B3 -A30 "FAILED|What went wrong|Error:|error:|ERROR|Exception" ../gradle.log | grep -v -E "^[0-9]+-w: " | tail -250
-            echo "===== failed node commands ====="
-            cat "$RUNNER_TEMP/node-failures.log" 2>/dev/null | tail -150
-            exit 1
-          }
+        run: ./gradlew :app:lintRelease :app:assembleRelease --no-daemon
 
       - name: Publish release
         env:

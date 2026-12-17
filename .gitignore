@@ -1,50 +1,31 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+.DS_Store
 node_modules/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# iOS
+xcuserdata/
+*.xcuserstate
+ios/build/
+ios/FoliaCore/.build/
+ios/FoliaCore/.swiftpm/
+DerivedData/
 
-# Native
-.kotlin/
-modules/*/android/build/
-*.orig.*
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/*/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# Secrets (the release keystore is committed on purpose, see README)
 *.jks
 *.p8
 *.p12
 *.key
 *.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
 *.pem
-
-# local env files
 .env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
-
-# benchmark output
-bench/.out/
 
 # Temporary working copies used while developing
 .claude/worktrees/

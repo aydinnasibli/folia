@@ -1,0 +1,81 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+// CI sets BUILD_NUMBER to the GitHub Actions run number: it is the update
+// number the app compares with the latest GitHub release.
+val buildNumber = (System.getenv("BUILD_NUMBER") ?: "0").toInt()
+
+android {
+    namespace = "com.aydinnasibli.folia"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "com.aydinnasibli.folia"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = maxOf(1, buildNumber)
+        versionName = if (buildNumber > 0) "1.0.$buildNumber" else "1.0.0"
+        buildConfigField("int", "BUILD_NUMBER", buildNumber.toString())
+        buildConfigField("String", "UPDATE_REPO", "\"aydinnasibli/folia\"")
+    }
+
+    // The key is in the (public) repo on purpose: Android installs an update
+    // only when it is signed with the same key as the installed app.
+    signingConfigs {
+        create("foliaRelease") {
+            storeFile = rootProject.file("../signing/release.keystore")
+            storePassword = "folia-release"
+            keyAlias = "folia"
+            keyPassword = "folia-release"
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("foliaRelease")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    sourceSets {
+        getByName("main") {
+            // The book page, fonts and hyphenation patterns both apps ship.
+            assets.directories.add("../../shared/assets")
+        }
+    }
+
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+dependencies {
+    implementation(project(":core"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.webkit)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
+    implementation(libs.compose.ui.tooling.preview)
+    debugImplementation(libs.compose.ui.tooling)
+}
